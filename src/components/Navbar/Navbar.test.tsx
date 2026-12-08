@@ -24,7 +24,7 @@ describe('Navbar', () => {
     const links = within(getNav()).getAllByRole('link');
     const expected = appRoutes.filter((route) => route.showInNav).map((route) => route.label);
     expect(links.map((link) => link.textContent)).toEqual(expected);
-    expect(expected).toEqual(['Inicio', 'Problemáticas', 'Actividades', 'ODS']);
+    expect(expected).toEqual(['Inicio', 'Problemáticas', 'Actividades', 'ODS', 'Video']);
   });
 
   it('marks only the current route as active', () => {
@@ -99,6 +99,33 @@ describe('Navbar', () => {
     await user.keyboard('{Enter}');
     expect(button).toHaveAttribute('aria-expanded', 'false');
     expect(within(getNav()).getByRole('link', { name: 'ODS' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+  });
+
+  it('marks Video as the current page on /video', () => {
+    renderNavbar('/video');
+    const nav = within(getNav());
+    expect(nav.getByRole('link', { name: 'Video' })).toHaveAttribute('aria-current', 'page');
+    expect(nav.getByRole('link', { name: 'ODS' })).not.toHaveAttribute('aria-current');
+  });
+
+  it('lists Video after ODS in the mobile menu, reachable by keyboard, and closes the menu', async () => {
+    const user = userEvent.setup();
+    renderNavbar('/');
+    const button = screen.getByRole('button', { name: 'Abrir menú' });
+    await user.click(button);
+    const labels = within(getNav())
+      .getAllByRole('link')
+      .map((link) => link.textContent);
+    expect(labels.indexOf('Video')).toBe(labels.indexOf('ODS') + 1);
+    for (let i = 0; i < 5; i += 1) await user.tab();
+    const videoLink = within(getNav()).getByRole('link', { name: 'Video' });
+    expect(videoLink).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    expect(within(getNav()).getByRole('link', { name: 'Video' })).toHaveAttribute(
       'aria-current',
       'page',
     );

@@ -5,3 +5,4 @@ export type * from './activity';
 export type * from './icon';
 export type * from './slide';
 export type * from './sdg';
+export type * from './video';
