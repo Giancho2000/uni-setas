@@ -6,8 +6,6 @@ export interface Video {
   title: string;
   /** Short introduction shown above the player (es-CO). A blank line starts a new paragraph. */
   intro: string;
-  /** Text summary of the video, the alternative for people who don't play it. */
-  //summary: string;
   /** Google Drive share link, pasted as-is ("Compartir" → "Copiar enlace"). Empty = not configured. */
   driveUrl: string;
 }

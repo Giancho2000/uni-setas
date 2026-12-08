@@ -16,7 +16,6 @@ function toParagraphs(text: string): string[] {
 function VideoBlock({ video }: { video: Video }) {
   const { ref, isRevealed } = useReveal<HTMLElement>();
   const titleId = `${video.id}-title`;
-  //const summaryTitleId = `${video.id}-summary-title`;
 
   return (
     <section
@@ -33,7 +32,6 @@ function VideoBlock({ video }: { video: Video }) {
         ))}
       </div>
       <VideoPlayer video={video} />
-      
     </section>
   );
 }
