@@ -7,7 +7,6 @@ const video: Video = {
   id: 'demo',
   title: 'Cosecha de orellanas',
   intro: 'Intro',
-  summary: 'Resumen',
   driveUrl: 'https://drive.google.com/file/d/1AbCdEfGhIjK/view?usp=sharing',
 };
 
