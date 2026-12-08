@@ -3,6 +3,7 @@ import { HomePage } from '../pages/Home/HomePage';
 import { ProblemsPage } from '../pages/Problems/ProblemsPage';
 import { ActivitiesPage } from '../pages/Activities/ActivitiesPage';
 import { LazySdgPage } from '../pages/Sdg/LazySdgPage';
+import { LazyVideoPage } from '../pages/Video/LazyVideoPage';
 
 /**
  * Single source of truth for routes and navbar links (constitution III).
@@ -25,6 +26,7 @@ export const appRoutes: AppRoute[] = [
     showInNav: true,
   },
   { id: 'sdg', path: '/ods', label: 'ODS', element: <LazySdgPage />, showInNav: true },
+  { id: 'video', path: '/video', label: 'Video', element: <LazyVideoPage />, showInNav: true },
 ];
 
 /** Returns the path of a route by id, so pages never hard-code URLs. */

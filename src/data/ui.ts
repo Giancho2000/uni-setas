@@ -93,6 +93,16 @@ export const ui = {
     table: { activity: 'Actividad', sdgs: 'ODS a los que aporta' },
     loading: 'Cargando…',
   },
+  video: {
+    loading: 'Cargando video…',
+    unavailableTitle: 'El video no está disponible por ahora',
+    unavailableText:
+      'Estamos preparando el video del proyecto. Mientras tanto, puedes leer el resumen más abajo.',
+    fallbackLink: '¿No se reproduce? Ábrelo en Google Drive',
+    newTab: '(abre en una pestaña nueva)',
+    playerTitle: (title: string) => `Video del proyecto: ${title}`,
+    summaryTitle: 'Resumen del video',
+  },
   problemsTabsLabel: 'Problemáticas',
   sectionsTabsLabel: 'Apartados de la problemática',
   footer: {

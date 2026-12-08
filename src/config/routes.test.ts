@@ -2,11 +2,27 @@ import { describe, expect, it } from 'vitest';
 import { appRoutes } from './routes';
 
 describe('appRoutes', () => {
-  it('lists the pages in navbar order, with ODS after Actividades', () => {
-    expect(appRoutes.map((route) => route.id)).toEqual(['home', 'problems', 'activities', 'sdg']);
+  it('lists the pages in navbar order, with ODS after Actividades and Video after ODS', () => {
+    expect(appRoutes.map((route) => route.id)).toEqual([
+      'home',
+      'problems',
+      'activities',
+      'sdg',
+      'video',
+    ]);
     expect(appRoutes.find((route) => route.id === 'sdg')).toMatchObject({
       path: '/ods',
       label: 'ODS',
+      showInNav: true,
+    });
+  });
+
+  it('lists Video right after ODS', () => {
+    const ids = appRoutes.map((route) => route.id);
+    expect(ids.indexOf('video')).toBe(ids.indexOf('sdg') + 1);
+    expect(appRoutes.find((route) => route.id === 'video')).toMatchObject({
+      path: '/video',
+      label: 'Video',
       showInNav: true,
     });
   });
