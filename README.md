@@ -41,10 +41,32 @@ Antes de integrar cambios, `lint`, `format:check`, `typecheck` y `test` deben pa
 | Problemáticas (análisis local, nacional, global, causas y efectos) | `src/data/problems.ts`   |
 | Actividades del plan de trabajo                                    | `src/data/activities.ts` |
 | ODS: niveles, metas, actividades e indicadores vinculados          | `src/data/sdg.ts`        |
+| Video: enlace de Google Drive, título, introducción y resumen      | `src/data/videos.ts`     |
 | Textos de la interfaz (menú, botones, etiquetas)                   | `src/data/ui.ts`         |
 
 No es necesario tocar los componentes: basta con editar los datos. TypeScript avisará si falta un
 campo obligatorio.
+
+## Cambiar el video
+
+1. Sube el video a Google Drive.
+2. En Drive: **Compartir → Acceso general → "Cualquier persona con el enlace" (Lector)** y luego
+   **Copiar enlace**.
+3. Pega el enlace tal cual en `driveUrl` dentro de `src/data/videos.ts`. No hay que tocar ningún
+   componente.
+
+Formatos de enlace aceptados (todos de `drive.google.com`):
+
+- `https://drive.google.com/file/d/ID/view?usp=sharing` (el de "Copiar enlace")
+- `https://drive.google.com/file/d/ID/preview`
+- `https://drive.google.com/open?id=ID`
+- `https://drive.google.com/uc?id=ID`
+- el ID suelto del archivo
+
+Si `driveUrl` está vacío o no es un enlace de archivo de Drive válido (otro sitio, una carpeta,
+texto suelto), la página muestra "El video no está disponible por ahora" en lugar del reproductor.
+El título, la introducción y el resumen se editan en el mismo archivo; una línea en blanco dentro
+del texto crea un párrafo nuevo.
 
 ## Agregar o cambiar fotos
 
@@ -105,9 +127,13 @@ usan verde bosque, tierra o el color de texto principal.
   lanzarse a mano desde la pestaña **Actions → Deploy to GitHub Pages → Run workflow**.
 - **GitHub Pages (local)**: `npm run build:gh-pages` genera `dist/` con la misma ruta base y un
   `404.html` para que funcionen los enlaces directos.
+- **Video y CSP**: si el hosting o un proxy añade la cabecera `Content-Security-Policy`, debe
+  incluir `frame-src https://drive.google.com` (y en `child-src` si existe) para que el reproductor
+  funcione. Vercel, Netlify y GitHub Pages no la añaden por defecto.
 
 ## Documentación del proyecto
 
-La especificación, el plan técnico y las tareas están en `specs/001-informative-site/` (sitio base)
-y `specs/002-home-redesign/` (rediseño del Inicio), y los
+La especificación, el plan técnico y las tareas están en `specs/001-informative-site/` (sitio base),
+`specs/002-home-redesign/` (rediseño del Inicio), `specs/003-sdg-view/` (vista ODS) y
+`specs/004-video-section/` (sección Video), y los
 principios del proyecto en `.specify/memory/constitution.md`.
