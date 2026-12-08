@@ -96,12 +96,10 @@ export const ui = {
   video: {
     loading: 'Cargando video…',
     unavailableTitle: 'El video no está disponible por ahora',
-    unavailableText:
-      'Estamos preparando el video del proyecto. Mientras tanto, puedes leer el resumen más abajo.',
+    unavailableText: 'Estamos preparando el video del proyecto. Vuelve pronto para verlo.',
     fallbackLink: '¿No se reproduce? Ábrelo en Google Drive',
     newTab: '(abre en una pestaña nueva)',
     playerTitle: (title: string) => `Video del proyecto: ${title}`,
-    summaryTitle: 'Resumen del video',
   },
   problemsTabsLabel: 'Problemáticas',
   sectionsTabsLabel: 'Apartados de la problemática',
